@@ -49,7 +49,23 @@ const pedidoConTotal = pedidos.map(({id, cliente, items}) =>{     //recorre cada
     return {id, cliente, total};  //Devolvemos el Resultado final de cada pedido con su respectivo cliente y su total
 })
 
+//Misión 5: El mejor cliente y el resumen del mes 
+const resumenMes = {
+  // 1. Facturación total del mes
+  facturacionTotal: pedidoConTotal.reduce((acc, { total }) => acc + total, 0),
+  // 2. Número de pedidos
+  numeroPedidos: pedidoConTotal.length,
+  // 3. Gasto por cliente
+  gastoPorCliente: pedidoConTotal.reduce((acc, { cliente, total }) => {
+    return {
+      ...acc,
+      [cliente]: (acc[cliente] || 0) + total
+    };
+  }, {})
+};
+
 console.log("Misión 1: Catalogo simple", "\nProductos disponibles",catalogoSimple)
 console.log("Misión 2: Alerta de Inventario", "\nCantidad en Stock",inventarioBajo,"\nProductos con Stock bajo", nombreBajo)
 console.log("Misión 3: Valor total del Inventario","\nEl valor total de los Productos es: ",valorTotal)
 console.log("Misión 4: Cuánto facturó en cada pedido","\nEl total de la factura por persona es:",pedidoConTotal)
+console.log("Misión 5: El mejor cliente y el resumen del Mes",resumenMes)
