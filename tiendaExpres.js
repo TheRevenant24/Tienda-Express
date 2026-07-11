@@ -95,4 +95,3 @@ console.log("Misión 2: Alerta de Inventario", "\nCantidad en Stock",inventarioB
 console.log("Misión 3: Valor total del Inventario","\nEl valor total de los Productos es: ",valorTotal)
 console.log("Misión 4: Cuánto facturó en cada pedido","\nEl total de la factura por persona es:",pedidoConTotal)
 console.log("Misión 5: El mejor cliente y el resumen del Mes",resumenMes)
-console.log("Misión 6: Datos reales desde la API (async/await)")
