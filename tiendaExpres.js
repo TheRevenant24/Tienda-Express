@@ -64,8 +64,35 @@ const resumenMes = {
   }, {})
 };
 
+//Misión 6: Datos reales desde una API (async/await)
+async function traerUsuarios() {
+  try {
+    // 1. Pedir datos a la API
+    const respuesta = await fetch("https://jsonplaceholder.typicode.com/users");
+
+    // 2. Convertir la respuesta a JSON (arreglo de objetos)
+    const usuarios = await respuesta.json();
+
+    // 3. Transformar: quedarnos solo con nombre y correo
+    const listaSimple = usuarios.map(({ name, email }) => ({
+      nombre: name,
+      correo: email
+    }));
+
+    // 4. Mostrar resultado
+    console.log("Misión 6: Lista de clientes potenciales", listaSimple);
+  } catch (error) {
+    // 5. Manejo de errores
+    console.error("Error al traer usuarios:", error);
+  }
+}
+
+// Llamar la función
+traerUsuarios();
+
 console.log("Misión 1: Catalogo simple", "\nProductos disponibles",catalogoSimple)
 console.log("Misión 2: Alerta de Inventario", "\nCantidad en Stock",inventarioBajo,"\nProductos con Stock bajo", nombreBajo)
 console.log("Misión 3: Valor total del Inventario","\nEl valor total de los Productos es: ",valorTotal)
 console.log("Misión 4: Cuánto facturó en cada pedido","\nEl total de la factura por persona es:",pedidoConTotal)
 console.log("Misión 5: El mejor cliente y el resumen del Mes",resumenMes)
+console.log("Misión 6: Datos reales desde la API (async/await)")
